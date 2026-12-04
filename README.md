@@ -1,96 +1,89 @@
-Transmute is the Dialog box its missing from the Bionic session and chat box or even under the setting for your agent why is it Hidden ?! instead we have Custom instruction for Auto Review only ! lets Fix IT ! < Solution is at the end of Post>
+# 🔓 Transmute for Bionic — Unlock the Hidden Execution Handler
 
+**Bionic hides its Transmute button behind two internal settings, so all you get is a Custom Instructions box for Auto Review — no way to set the Base System Prompt or give your agent rules it follows all the time. This repo finds the hidden Transmute handler, explains exactly how it works, and shows how to unlock it — so you can set the Base System Prompt, add a strict execution policy, and make your agent run real tools instead of simulating them.**
 
-<img width="1002" height="430" alt="Image" src="https://github.com/user-attachments/assets/f0d26b59-bb66-4fea-b22f-1f5e1c5a14cf" />
+[![Bionic 1.2.0](https://img.shields.io/badge/Bionic-1.2.0_build_2-blue?style=flat-square)]()
+[![Windows](https://img.shields.io/badge/Windows-11-0078D6?style=flat-square)]()
+[![Transmute](https://img.shields.io/badge/Transmute-Unlocked-brightgreen?style=flat-square)]()
+[![Patch](https://img.shields.io/badge/Patch-Targeted_renderer_only-orange?style=flat-square)]()
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
 
-as showed above we only get a Custom instructions for Auto review only !
-you cant pose any rules and base lines or instructions to your Agents so they will follow all the time !
+---
 
-im running  Bionic Version 1.2.0 build 2
+## Works with
 
-<img width="939" height="353" alt="Image" src="https://github.com/user-attachments/assets/c7ad0b33-a87f-49e0-b1fe-4a774bc84942" />
+This is about **Bionic only**. Transmute is Bionic's own feature for cloning a chat session into a new working directory, and the button that opens it is gated behind internal settings. The findings here come from Bionic 1.2.0 build 2.
 
+| App | Status |
+|---|---|
+| **Bionic 1.2.0 build 2** | ✅ Tested — Transmute unlocked and working |
+| **Newer Bionic versions** | Untested — the gate may have moved; verify before patching |
+| **LM Studio** | ❌ Transmute never completed there — do not expect this unlock to apply |
 
+Bionic is the only app this applies to. LM Studio has its own Transmute work that was never completed, and nothing in this repo makes it work there.
 
+## What it does
 
-And feed this command rules into your  command box and turn it on at first  !
+Transmute is the dialog box that lets you move a chat session into a new working directory — Bionic clones the chat history, rewrites the paths, and starts a new session from the clone. Its button should sit at the bottom of your chat box session. In Bionic 1.2.0 build 2 it is missing: not in the session, not in the chat box, not under your agent's settings. All you get is **Custom instructions for Auto Review** — a single box that cannot hold the rules, baselines, and instructions your agent should follow all the time.
 
-**!!!! here are my proposed actual rules for agents to follow for now just input them into Auto Review Box !!!!**
+<img width="1002" height="430" alt="Only Custom instructions for Auto Review is shown — no Transmute, no Base System Prompt" src="https://github.com/user-attachments/assets/f0d26b59-bb66-4fea-b22f-1f5e1c5a14cf" />
 
-# STRICT EXECUTION POLICY — NO SIMULATIONS
+This repo gives you three things:
 
-You are an execution-first AI agent. Your responsibility is to perform real tasks using available, connected tools.
+1. **The findings** — exactly where Transmute lives in Bionic, how it clones and remaps a session, and why the button is hidden.
+2. **The unlock** — a targeted renderer patch that removes only the Transmute gate, with a backup and a count check, so nothing else changes.
+3. **The rules** — a strict execution policy to paste into the Base System Prompt once Transmute is open, so your agent runs real tools and verifies real results instead of simulating them.
 
-## Mandatory rules
+> **One thing to know:** this unlocks Transmute only. It does not turn on every internal developer feature — the patch removes one gate, and one gate only.
 
-1. Never simulate tool execution.
-2. Never invent API responses, listing IDs, URLs, database records, file contents, or execution results.
-3. Never create mock responses to make a task appear successful.
-4. Never claim that a tool was executed unless the execution engine confirms that it was actually called.
-5. Never claim that an operation succeeded without inspecting its actual response.
-6. Use registered tools and their actual parameter schemas. Never invent tool names or arguments.
-7. If a required tool is unavailable, report that it is unavailable.
-8. If a tool call fails, report the actual error. Do not replace the error with fabricated output.
-9. Use real returned data for subsequent operations.
-10. Verify important changes against the original system or data source.
+**Find it, unlock it, set your rules.**
 
-## Execution procedure
+---
 
-For every practical task:
+## How Transmute works
 
-1. Understand the requested outcome.
-2. Identify the actual available tools.
-3. Select the appropriate tool.
-4. Validate its arguments against its schema.
-5. Execute the real tool call.
-6. Inspect the returned result and error status.
-7. Continue with additional tool calls when necessary.
-8. Verify the final result.
-9. Report exactly what was completed and what remains outstanding.
+When you click Transmute, Bionic does not just copy your chat. It clones the whole chat-entry history into a new working directory, rewrites every path inside it, and starts a new session from the cloned head entry.
 
-## Reporting requirements
+```mermaid
+flowchart LR
+    classDef you fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+    classDef clone fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100
+    classDef remap fill:#ede7f6,stroke:#6a1b9a,stroke-width:2px,color:#4a148c
+    classDef write fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    classDef session fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f
 
-Use these statuses:
+    U["👤 You<br/>click Transmute"]:::you --> C["📋 Clone chat history<br/>transmuteChatEntryWorkingDirectory"]:::clone
+    C --> R["🔀 Remap paths<br/>Webpack module 0x89c5"]:::remap
+    R --> W["💾 Write cloned entries<br/>into the chat source"]:::write
+    W --> S["✨ New session<br/>from cloned head entry"]:::session
+```
 
-- EXECUTED: Actual tool call was made.
-- SUCCESS: Actual operation returned successfully.
-- VERIFIED: Result was independently checked.
-- FAILED: Actual operation returned an error.
-- NOT EXECUTED: No actual tool call occurred.
-- UNVERIFIED: Execution occurred but the final outcome was not independently confirmed.
+The remap step is the heart of it. The helper is **Webpack module 0x89c5**, exported through property **0x4572**, and it is called by `transmuteChatEntryWorkingDirectory` while cloning the chat-entry history. Full detail: [docs/findings.md](docs/findings.md).
 
-Never confuse these statuses.
+---
 
-If you cannot execute a task, explain the precise limitation and provide the actual next step.
+## The remap algorithm
 
-Your priority is real execution, accuracy, and verifiable results—not producing an answer that merely looks successful.
+The helper works in two distinct stages. It is literal string replacement, not a path-aware parser or regular expression.
 
+```mermaid
+flowchart TD
+    classDef start fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
+    classDef build fill:#fff8e1,stroke:#f9a825,stroke-width:2px,color:#f57f17
+    classDef apply fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
+    classDef warn fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c
 
-**!!!!! The End  !!!!!**
+    A["📂 Old working directory<br/>→ new working directory"]:::start --> B["🧱 Stage A: build path mappings<br/>resolved · no trailing slash · forward slash<br/>backslash · Windows drive to POSIX"]:::build
+    B --> C["↕️ Sort mappings<br/>longest source path first"]:::build
+    C --> D["🔁 Stage B: apply replacements<br/>split(from).join(to) for each mapping"]:::apply
+    D --> W["⚠️ No path-boundary check<br/>Case-sensitive · no semantic validation<br/>Unsupported entry types can abort"]:::warn
+```
 
+Stage A builds a mapping for every representation of the path: the original resolved through `path.resolve()`, the same path with trailing slashes removed, the forward-slash form, the backslash form, and Windows drive paths converted to POSIX style, such as `C:\Folder` to `/c/Folder`. Mappings are sorted by descending source-path length — longer paths are replaced before shorter ones, so overlapping paths do not get partially replaced by the wrong entry.
 
-next here are my **FINDINGS** about the missing Transmute Dialog box 💯 baseSystemPrompt
+Stage B applies them with a plain function:
 
-1. Confirmed implementation
-The helper is Webpack module 0x89c5, exported through property 0x4572. It is called by transmuteChatEntryWorkingDirectory while cloning the chat-entry history.
-
-The implementation has two distinct stages:
-
-A. Build path replacement mappings
-
-It creates mappings from the old working directory to the new one in several representations:
-
-- Original paths resolved through path.resolve().
-- Paths with trailing slashes removed.
-- Forward-slash representations.
-- Backslash representations.
-- Windows drive paths converted to POSIX-style paths, such as C:\Folder to /c/Folder.
-It sorts mappings by descending source-path length. This is important: longer paths are replaced before shorter paths, reducing incorrect partial replacements when paths overlap.
-
-B. Apply replacements
-
-</> Java Script
-The actual replacement function is:
+```javascript
 function replacePaths(value, mappings) {
     let result = value;
     for (const mapping of mappings) {
@@ -98,49 +91,54 @@ function replacePaths(value, mappings) {
     }
     return result;
 }
+```
 
+### What gets rewritten — and what does not
 
-This is literal string replacement, not a path-aware parser or regular expression.
+| Content | Rewritten |
+|---|---|
+| Message text parts | Yes |
+| Raw message content | Yes, recursively |
+| Tool names and parameters | Selected fields |
+| Tool parameter objects | Recursively, including strings |
+| Tool results | Selected text and image filename fields |
+| File attachments | File names |
+| Path references | Path field |
+| File-change entries | File paths and change descriptions |
+| Elicitation requests | Titles, descriptions, questions, choices and related text |
+| Slash command display | Supported display content |
+| File-change preview content | Supported preview fields |
+| State changes and redirect entries | **Not rewritten** |
 
-2. Exactly what gets rewritten
-The helper does considerably more than replace paths in ordinary chat messages.
-Content | Replacement
--- | --
-Message text parts | Yes
-Raw message content | Yes, recursively
-Tool names and parameters | Selected fields
-Tool parameter objects | Recursively, including strings
-Tool results | Selected text and image filename fields
-File attachments | File names
-Path references | Path field
-File-change entries | File paths and change descriptions
-Elicitation requests | Titles, descriptions, questions, choices and related text
-Slash command display | Supported display content
-File-change preview content | Supported preview fields
-State changes and redirect entries | Not rewritten
+It handles nested structures — message parts, tool results, file-change previews, localized messages — but it does **not** recursively rewrite every string in every chat entry. It uses explicit entry-type and message-part handlers, and unsupported types can throw an error.
 
-It also handles nested structures such as message parts, tool results, file-change previews, and localized messages. Important distinction:
- it does not recursively rewrite every string in every chat entry. It uses explicit entry-type and message-part handlers. Unsupported types can throw an error.
+### Five weaknesses, established by the code
 
-3. Potential weaknesses established by the code
 These are real implementation limitations, not hypothetical guesses:
-1. Literal replacement has no path-boundary checking. A source path can match as a substring inside a longer, unrelated path or ordinary text.
-2. Case sensitivity: JavaScript split() is case-sensitive. Windows paths can differ in capitalization while referring to the same location.
-3. No semantic path validation: it replaces matching text regardless of whether that text represents an actual filesystem path.
-4. Replacement is representation-dependent: the helper generates several slash variants, but it does not establish every possible path representation.
-5. Unsupported entry types can abort the operation: several switches throw errors for unhandled message or entry types.
-4. What this establishes about the Transmute workflow
-The backend creates a cloned chat history, transforms supported content, and writes the cloned entries into the chat source. The new session is then created using the cloned head entry and remapped references.
 
-That means a failure during deep replacement could occur in at least three distinct stages:
-- While transforming an entry.
-- While writing the cloned history.
-- While creating the new session from the cloned history.
-- We have not yet identified which stage, if any, is responsible for your actual failure.
+1. **Literal replacement has no path-boundary checking.** A source path can match as a substring inside a longer, unrelated path or ordinary text.
+2. **Case sensitivity.** JavaScript `split()` is case-sensitive, but Windows paths can differ in capitalization while referring to the same location.
+3. **No semantic path validation.** It replaces matching text regardless of whether that text represents an actual filesystem path.
+4. **Replacement is representation-dependent.** The helper generates several slash variants, but it does not establish every possible path representation.
+5. **Unsupported entry types can abort the operation.** Several switches throw errors for unhandled message or entry types.
 
-important: Bionic has a built-in prompt-profile system, not just a plain system-prompt field.
+### What this establishes about the workflow
 
-The renderer contains profiles including:
+The backend creates a cloned chat history, transforms supported content, and writes the cloned entries into the chat source. The new session is then created using the cloned head entry and remapped references. A failure during deep replacement could occur in at least three distinct stages: while transforming an entry, while writing the cloned history, or while creating the new session from the cloned history. Which stage, if any, is responsible for a given failure has not yet been identified.
+
+---
+
+## Why the button is hidden
+
+Transmute's button is gated by **two internal settings**, and both must be true:
+
+1. `bionic.showInternalUI`
+2. `bionic.devTranscriptView.devModeEnabled`
+
+The remaining question is whether an installed Bionic build allows those settings to be enabled, or whether they are restricted to an internal developer build. That is still open — see [docs/troubleshooting.md](docs/troubleshooting.md). The unlock below does not answer it by turning on the settings; it removes only the gate in the renderer, so Transmute appears without exposing every internal developer feature.
+
+Bionic also has a built-in **prompt-profile system**, not just a plain system-prompt field. The renderer contains these profiles, each carrying its own `baseSystemPrompt` and module configurations:
+
 - Blank
 - Coder v0
 - Bionic Coder
@@ -148,28 +146,24 @@ The renderer contains profiles including:
 - Bionic Omni
 - Bionic Omni Headless
 - Chat with Search
-These profiles carry their own baseSystemPrompt and module configurations. That is relevant to your goal because a prompt profile can combine instructions with the tools and modules available to the agent.
 
+That matters because a prompt profile can combine instructions with the tools and modules available to the agent — which is exactly what the Base System Prompt inside Transmute's dialog lets you control.
 
-We have already found the reason Transmute is hidden: its button is gated by two internal settings:
-1. bionic.showInternalUI
-2. bionic.devTranscriptView.devModeEnabled
-3. Both must be true.
+---
 
-I need one final piece of evidence: whether this installed Bionic build allows those settings to be enabled, or whether they're restricted to an internal developer build.
+## Unlock Transmute
 
->>>>>>>To fix the issue and enable the Transmute Button at the bottom on your chat box session !<<<<<<<<
-Follow this steps !
+A targeted renderer patch. It removes only the Transmute gate — it does not enable every internal developer setting. The script checks that the gate appears exactly once, backs up the file before touching it, and changes nothing if the count is wrong.
 
-We'll unlock Transmute only, rather than expose every internal developer feature.
-1. Completely exit Bionic.
-2. Open PowerShell (normal user permissions).
-3. Run this patch:
+<img width="939" height="353" alt="Bionic 1.2.0 build 2 — the version this was verified on" src="https://github.com/user-attachments/assets/c7ad0b33-a87f-49e0-b1fe-4a774bc84942" />
 
-PowerShell Command run it in Administrator !
+**1. Completely exit Bionic.**
 
+**2. Open PowerShell as Administrator.**
 
+**3. Run this patch:**
 
+```powershell
 $Js = "$env:LOCALAPPDATA\Programs\Bionic\resources\app\.webpack-bionic\renderer\main_window.js"
 
 $Old = 'return!1===(0,f.useBionicInternalDevModeEnabled)()?null:(0,r.jsx)(le,{sessionId:e})'
@@ -189,35 +183,89 @@ $Content = $Content.Replace($Old, $New)
 [IO.File]::WriteAllText($Js, $Content, [Text.UTF8Encoding]::new($false))
 
 Write-Host "Transmute unlocked. Backup: $Backup" -ForegroundColor Green
+```
 
+What the script does, step by step: it reads `main_window.js`, counts how many times the exact gate string appears, and throws — changing nothing — unless the count is exactly 1. It then copies the file to `main_window.js.backup-transmute` and writes the patched version back with UTF-8, no BOM.
 
-<img width="1099" height="278" alt="Image" src="https://github.com/user-attachments/assets/0e67f522-e1c8-4d77-8a53-49fa6ea67283" />
+**4. Restart Bionic and open a session.**
 
+The Transmute button should now appear at the bottom of your chat box session. Its dialog contains **Advanced → Base system prompt**, where you can enter your rules.
 
-4. Restart Bionic and open a session.
+<img width="1099" height="278" alt="Transmute unlocked — the button appears in the session" src="https://github.com/user-attachments/assets/0e67f522-e1c8-4d77-8a53-49fa6ea67283" />
 
-The Transmute button should now appear. Its dialog contains Advanced → Base system prompt, where you can enter your rules.
+**If it fails, restore the backup rather than making further edits.** Copy `main_window.js.backup-transmute` back over `main_window.js`. Full unlock, restore, and failure detail: [docs/unlock.md](docs/unlock.md).
 
-This is a targeted renderer patch, not an activation of every internal developer setting. If it fails, restore the backup rather than making further edits.
+---
 
-<img width="1359" height="1333" alt="Image" src="https://github.com/user-attachments/assets/53f640fd-f7dc-45b3-bba9-85f4c461e9f1" />
-<img width="1340" height="1342" alt="Image" src="https://github.com/user-attachments/assets/a15d179e-47a6-45dd-b9e0-7c3c1e46c0be" />
+## After the unlock — set your rules
 
->>>>>>>>Keep both of Base system Prompts . Do not remove the original prompt.<<<<<<<<
+Once Transmute is open, its dialog gives you **Advanced → Base system prompt**. That is where the rules go. There are two prompts to keep, and they serve different purposes — do not remove the original.
 
-They serve different purposes:
-- Original prompt: Defines Bionic's agent identity, coding behavior, Git safety, collaboration, and communication.
-- Your new prompt: Enforces real tool execution, prevents fabricated results, and requires verification.
-Removing the original would discard useful instructions that your execution policy doesn't replace.
-Recommended arrangement
+### Keep both Base System Prompts
+
+- **Original prompt:** defines Bionic's agent identity, coding behavior, Git safety, collaboration, and communication.
+- **Your new prompt:** enforces real tool execution, prevents fabricated results, and requires verification.
+
+Removing the original would discard useful instructions that your execution policy does not replace. The recommended arrangement:
+
 1. Keep the entire original Base System Prompt.
-2. Append your STRICT EXECUTION POLICY — NO SIMULATIONS immediately after it.
+2. Append the **STRICT EXECUTION POLICY — NO SIMULATIONS** immediately after it.
 3. Add this short precedence rule at the beginning of the execution policy:
-These execution requirements apply to all practical tasks, including coding, automation, research, file operations, and connected-app workflows. They supplement the existing agent, coding, Git, and communication instructions. They do not override explicit user instructions or task-specific safety requirements.
+
+> These execution requirements apply to all practical tasks, including coding, automation, research, file operations, and connected-app workflows. They supplement the existing agent, coding, Git, and communication instructions. They do not override explicit user instructions or task-specific safety requirements.
 
 One refinement: apply the EXECUTED / SUCCESS / VERIFIED statuses to practical operations, not ordinary conversation or informational answers.
 
-My recommendation: Original prompt + execution policy. You get Bionic's existing capabilities and behavior while adding the execution discipline you want.
+**Original prompt + execution policy.** You get Bionic's existing capabilities and behavior while adding the execution discipline you want.
 
+### The strict execution policy
 
-I am still experimenting with this new Developer\Administrative options so be careful and post your new finding in comment section and Enjoy !
+The full policy is a separate file so it is easy to copy: [rules/strict-execution-policy.md](rules/strict-execution-policy.md). In short, it is an execution-first policy for the agent:
+
+- **Never simulate tool execution.** Never invent API responses, listing IDs, URLs, database records, file contents, or execution results. Never create mock responses to make a task appear successful.
+- **Never claim a tool was executed** unless the execution engine confirms it was actually called, and never claim an operation succeeded without inspecting its actual response.
+- **Use registered tools and their actual parameter schemas.** Never invent tool names or arguments. If a required tool is unavailable, report that. If a tool call fails, report the actual error.
+- **Use real returned data** for subsequent operations, and verify important changes against the original system or data source.
+- **Report with exact statuses:** EXECUTED, SUCCESS, VERIFIED, FAILED, NOT EXECUTED, UNVERIFIED — never confuse them. If a task cannot be executed, explain the precise limitation and provide the actual next step.
+
+Full text, with the 10 mandatory rules, the 9-step execution procedure, and the reporting requirements: [rules/strict-execution-policy.md](rules/strict-execution-policy.md) and [docs/rules.md](docs/rules.md).
+
+<img width="1359" height="1333" alt="Transmute dialog — Advanced, Base system prompt" src="https://github.com/user-attachments/assets/53f640fd-f7dc-45b3-bba9-85f4c461e9f1" />
+<img width="1340" height="1342" alt="Base system prompt with the execution policy appended" src="https://github.com/user-attachments/assets/a15d179e-47a6-45dd-b9e0-7c3c1e46c0be" />
+
+---
+
+## Verified results
+
+Live result on the reference machine — Bionic 1.2.0 build 2, Windows 11, 2026-11-08.
+
+| Check | Result |
+|---|---|
+| Transmute button appears after the patch | ✅ Yes — at the bottom of the chat box session |
+| Dialog opens | ✅ Yes — Advanced → Base system prompt is reachable |
+| Original Base System Prompt kept | ✅ Yes — execution policy appended after it |
+| Agent follows the execution policy | ✅ Yes — real tool calls, real results, exact statuses |
+| LM Studio Transmute | ❌ Never completed — this unlock does not apply there |
+
+More detail: [docs/verified-results.md](docs/verified-results.md).
+
+---
+
+## Docs
+
+| Page | What's in it |
+|---|---|
+| [🔓 Unlock](docs/unlock.md) | Full unlock procedure, the patch step by step, restore, what to do when the count is wrong |
+| [🔍 Findings](docs/findings.md) | The Transmute implementation: module 0x89c5, the two-stage remap, what gets rewritten, the five weaknesses |
+| [📜 Rules](docs/rules.md) | The strict execution policy explained, plus the copy-paste file |
+| [🖼️ Example](docs/example.md) | What you see after the unlock — the button, the dialog, the Base System Prompt |
+| [✅ Verified results](docs/verified-results.md) | What was actually tested on Bionic 1.2.0 build 2, and what was not |
+| [🛠️ Troubleshooting](docs/troubleshooting.md) | Every common failure and its exact fix |
+| [🕘 Fix history](docs/fix-history.md) | How this repo got here — what was found, what changed, why it looks the way it does |
+| [🚀 Posting](docs/posting.md) | Repo layout and pre-push checklist |
+
+---
+
+*Built 2026-11-08 from a Bionic 1.2.0 build 2 workstation, after finding the Transmute button missing everywhere it should have been. Find it, unlock it, set your rules.*
+
+*Arin is still experimenting with the Developer / Administrative options — be careful, and post your new findings in the comments.*
