@@ -60,3 +60,7 @@ If the agent cannot execute a task, it must explain the precise limitation and p
 ## The copy-paste file
 
 The full policy, ready to paste: [rules/strict-execution-policy.md](../rules/strict-execution-policy.md). That file is the same policy in one place, so you can copy it without pulling in the rest of the repo.
+
+---
+
+← [Back to the README](../README.md)
