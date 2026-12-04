@@ -31,7 +31,7 @@ That is the entire change: instead of returning `null` when internal dev mode is
 ## Before you start
 
 - **Completely exit Bionic.** The file must not be in use. Close the window and make sure no Bionic process is still running.
-- **Run PowerShell as Administrator.** The patch writes into `Program Files`-adjacent paths under `%LOCALAPPDATA%\Programs\Bionic`, and normal user permissions may not be enough.
+- **Run PowerShell as Administrator.** The patch writes into Bionic's own application files under `%LOCALAPPDATA%\Programs\Bionic`, and normal user permissions may not be enough.
 - **Know where the backup goes.** The script copies the original to `main_window.js.backup-transmute` in the same folder before it changes anything. If anything goes wrong, that backup is your way back.
 
 ## The patch
