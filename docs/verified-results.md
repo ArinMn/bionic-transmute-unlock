@@ -25,3 +25,7 @@ What was actually tested, on what, and what was not. Only the rows marked ✅ we
 ## What "verified" means here
 
 "✅ Yes" means Arin did it on the reference machine and saw the result. "Untested" means nobody has tried it on that version yet. "Open" means the question is still unanswered. Nothing in this repo is claimed for a version or an app that was not actually run.
+
+---
+
+← [Back to the README](../README.md)
