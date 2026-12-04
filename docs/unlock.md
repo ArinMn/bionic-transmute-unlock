@@ -98,3 +98,7 @@ More failures: [troubleshooting.md](troubleshooting.md).
 ## Will a Bionic update remove it?
 
 Yes, almost certainly. The patch edits a built file inside Bionic's install folder. When Bionic updates, it replaces that folder, and the gate comes back. Re-run the patch after an update — and check the count first, because the gate string may have changed in the new build. That is the open item tracked in the Projects board: verify the unlock on newer Bionic versions.
+
+---
+
+← [Back to the README](../README.md)
