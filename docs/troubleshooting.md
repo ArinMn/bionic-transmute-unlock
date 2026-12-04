@@ -58,3 +58,7 @@ A failure during deep replacement can happen at three stages: while transforming
 ### Can I just enable `bionic.showInternalUI` and `bionic.devTranscriptView.devModeEnabled` instead?
 
 That is still open. It is not known whether an installed Bionic build allows those settings to be enabled, or whether they are restricted to an internal developer build. The unlock in this repo removes only the renderer gate instead of answering that question. If you find a way to enable those settings on an installed build, post it in the discussions — it would be a cleaner fix than patching the renderer.
+
+---
+
+← [Back to the README](../README.md)
