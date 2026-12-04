@@ -44,19 +44,13 @@ This repo gives you three things:
 
 When you click Transmute, Bionic does not just copy your chat. It clones the whole chat-entry history into a new working directory, rewrites every path inside it, and starts a new session from the cloned head entry.
 
-```mermaid
-flowchart TD
-    classDef you fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,font-size:16px,font-weight:bold
-    classDef clone fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100,font-size:16px,font-weight:bold
-    classDef remap fill:#ede7f6,stroke:#6a1b9a,stroke-width:2px,color:#4a148c,font-size:16px,font-weight:bold
-    classDef write fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20,font-size:16px,font-weight:bold
-    classDef session fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f,font-size:16px,font-weight:bold
+![Unlock Transmute in Bionic – 5 Steps](https://raw.githubusercontent.com/ArinMn/bionic-transmute-unlock/main/docs/images/how-it-works.svg)
 
-    U(("👤 You<br/>Click Transmute")):::you --> C(("📋 Clone<br/>Chat History<br/>transmuteChatEntry<br/>WorkingDirectory")):::clone
-    C --> R(("🔀 Remap Paths<br/>Webpack Module<br/>0x89c5")):::remap
-    R --> W(("💾 Write<br/>Cloned Entries<br/>Into the<br/>Chat Source")):::write
-    W --> S(("✨ New Session<br/>From Cloned<br/>Head Entry")):::session
-```
+1. **You** — click Transmute.
+2. **Clone** — chat history via `transmuteChatEntryWorkingDirectory`.
+3. **Remap paths** — Webpack module 0x89c5.
+4. **Write** — cloned entries into the chat source.
+5. **New session** — from the cloned head entry.
 
 The remap step is the heart of it. The helper is **Webpack module 0x89c5**, exported through property **0x4572**, and it is called by `transmuteChatEntryWorkingDirectory` while cloning the chat-entry history. Full detail: [docs/findings.md](docs/findings.md).
 
@@ -66,18 +60,13 @@ The remap step is the heart of it. The helper is **Webpack module 0x89c5**, expo
 
 The helper works in two distinct stages. It is literal string replacement, not a path-aware parser or regular expression.
 
-```mermaid
-flowchart TD
-    classDef start fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,font-size:16px,font-weight:bold
-    classDef build fill:#fff8e1,stroke:#f9a825,stroke-width:2px,color:#f57f17,font-size:16px,font-weight:bold
-    classDef apply fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20,font-size:16px,font-weight:bold
-    classDef warn fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c,font-size:16px,font-weight:bold
+![Unlock Transmute in Bionic – 5 Steps](https://raw.githubusercontent.com/ArinMn/bionic-transmute-unlock/main/docs/images/remap-algorithm.svg)
 
-    A(("📂 Old Working<br/>Directory<br/>→ New Working<br/>Directory")):::start --> B(("🧱 Stage A:<br/>Build Path Mappings<br/>Resolved · No<br/>Trailing Slash ·<br/>Forward Slash<br/>Backslash ·<br/>Windows Drive<br/>to POSIX")):::build
-    B --> C(("↕️ Sort Mappings<br/>Longest Source<br/>Path First")):::build
-    C --> D(("🔁 Stage B:<br/>Apply Replacements<br/>split(from).join(to)<br/>for Each Mapping")):::apply
-    D --> W(("⚠️ No Path-Boundary<br/>Check<br/>Case-Sensitive ·<br/>No Semantic<br/>Validation<br/>Unsupported<br/>Entry Types<br/>Can Abort")):::warn
-```
+1. **Old → new** — working directory mapping.
+2. **Stage A: Build** — path mappings (resolved, no trailing slash, forward slash, backslash, Windows drive to POSIX).
+3. **Sort mappings** — longest source path first.
+4. **Stage B: Apply** — replacements via `split(from).join(to)` for each mapping.
+5. **Warning** — no path-boundary check, case-sensitive, no semantic validation; unsupported entry types can abort.
 
 Stage A builds a mapping for every representation of the path: the original resolved through `path.resolve()`, the same path with trailing slashes removed, the forward-slash form, the backslash form, and Windows drive paths converted to POSIX style, such as `C:\Folder` to `/c/Folder`. Mappings are sorted by descending source-path length — longer paths are replaced before shorter ones, so overlapping paths do not get partially replaced by the wrong entry.
 
