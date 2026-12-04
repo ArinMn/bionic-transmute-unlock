@@ -22,3 +22,7 @@ Opening it shows the Transmute dialog. Under **Advanced** you will find **Base s
 4. The strict execution policy is appended after it, with the precedence rule at its start.
 
 If any of those four is missing, see [troubleshooting.md](troubleshooting.md).
+
+---
+
+← [Back to the README](../README.md)

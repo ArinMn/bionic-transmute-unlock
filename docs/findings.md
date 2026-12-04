@@ -101,3 +101,7 @@ Bionic has a built-in prompt-profile system, not just a plain system-prompt fiel
 - Chat with Search
 
 That is relevant because a prompt profile can combine instructions with the tools and modules available to the agent — which is exactly what the Base System Prompt inside Transmute's dialog lets you control. See [rules.md](rules.md).
+
+---
+
+← [Back to the README](../README.md)

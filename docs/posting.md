@@ -49,3 +49,7 @@ The old file named "rules Box" was retired — it was a near-duplicate of the RE
 - [ ] `rules/strict-execution-policy.md` contains the full policy, verbatim
 - [ ] Branch protection is on — all changes go through a pull request
 - [ ] The space embedding the README matches byte-for-byte (line count, byte size, MD5)
+
+---
+
+← [Back to the README](../README.md)
