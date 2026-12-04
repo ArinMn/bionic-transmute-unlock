@@ -22,7 +22,7 @@ The repo was rebuilt to the pre-flight template standard:
 - The findings reorganized into a proper page with the remap algorithm as a Mermaid flowchart and the rewrite table.
 - The unlock written as a full procedure with restore steps and a failure table.
 - The rules given their own copy-paste file at `rules/strict-execution-policy.md`, so the policy is easy to copy without pulling in the rest of the repo. The poorly-named duplicate "rules Box" file was retired.
-- Seven docs pages, Discussions with a starter post in every category, a Wiki Home, a Projects board for follow-ups, issue templates, Dependabot, branch protection on main, CodeQL and AI Scan, a social preview, and the Apache 2.0 license.
+- Eight docs pages, Discussions with a starter post in every category, a Wiki Home, a Projects board for follow-ups, issue templates, Dependabot, branch protection on main, CodeQL and AI Scan, a social preview, and the Apache 2.0 license.
 - Nothing in the original post was removed — it was rewritten and reorganized. Every fact, number, and screenshot was preserved.
 
 ## Open items
@@ -30,3 +30,7 @@ The repo was rebuilt to the pre-flight template standard:
 - Verify the unlock on newer Bionic versions — the gate string may have moved.
 - Answer whether the two internal settings can be enabled on an installed build, or whether they are restricted to an internal developer build.
 - Identify which of the three stages is responsible when a Transmute clone fails.
+
+---
+
+← [Back to the README](../README.md)
