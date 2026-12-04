@@ -233,6 +233,22 @@ Full text, with the 10 mandatory rules, the 9-step execution procedure, and the 
 <img width="1359" height="1333" alt="Transmute dialog — Advanced, Base system prompt" src="https://github.com/user-attachments/assets/53f640fd-f7dc-45b3-bba9-85f4c461e9f1" />
 <img width="1340" height="1342" alt="Base system prompt with the execution policy appended" src="https://github.com/user-attachments/assets/a15d179e-47a6-45dd-b9e0-7c3c1e46c0be" />
 
+## 📋 After you unlock it, do this
+
+Transmute is not an MCP tool — there is no tool call to invoke. The "ask" is what you do once the button is open:
+
+1. Click the Transmute button (now at the bottom of your chat box session).
+2. In the dialog, open **Advanced → Base system prompt**.
+3. Keep the entire original Base System Prompt, then append the **STRICT EXECUTION POLICY — NO SIMULATIONS** from [rules/strict-execution-policy.md](rules/strict-execution-policy.md) immediately after it.
+4. Start a new session and give the agent a real task. Copy-paste this message to the agent:
+
+```text
+Find every Python file under <folder> that imports the json module. Open each one and tell me which ones actually call json.load. Use your registered tools for every step — do not simulate any tool call. Report each step with its exact status (EXECUTED / SUCCESS / VERIFIED). If a tool is unavailable or a call fails, report the actual error instead of inventing a result.
+```
+
+Replace `<folder>` with a real folder on your machine. The agent should call real tools and report real results, not simulate them. That is the execution policy working.
+
+---
 ---
 
 ## Verified results
