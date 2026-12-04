@@ -1,4 +1,4 @@
-# 🔓 Transmute for Bionic — Unlock the Hidden Execution Handler
+# 🔓 Unlock Transmute in Bionic
 
 **Bionic hides its Transmute button behind two internal settings, so all you get is a Custom Instructions box for Auto Review — no way to set the Base System Prompt or give your agent rules it follows all the time. This repo finds the hidden Transmute handler, explains exactly how it works, and shows how to unlock it — so you can set the Base System Prompt, add a strict execution policy, and make your agent run real tools instead of simulating them.**
 
