@@ -3,21 +3,25 @@
 **Bionic hides its Transmute button behind two internal settings, so all you get is a Custom Instructions box for Auto Review — no way to set the Base System Prompt or give your agent rules it follows all the time. This repo finds the hidden Transmute handler, explains exactly how it works, and shows how to unlock it — so you can set the Base System Prompt, add a strict execution policy, and make your agent run real tools instead of simulating them.**
 
 [![Bionic 1.2.0](https://img.shields.io/badge/Bionic-1.2.0_build_2-blue?style=flat-square)]()
+[![Bionic 1.2.4](https://img.shields.io/badge/Bionic-1.2.4_build_8_latest-brightgreen?style=flat-square)]()
 [![Windows](https://img.shields.io/badge/Windows-11-0078D6?style=flat-square)]()
 [![Transmute](https://img.shields.io/badge/Transmute-Unlocked-brightgreen?style=flat-square)]()
 [![Patch](https://img.shields.io/badge/Patch-Targeted_renderer_only-orange?style=flat-square)]()
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
 
+> **Latest tested version: Bionic 1.2.4 build 8 — verified 2026-12-04, Transmute button back.** The unlock is also verified on Bionic 1.2.0 build 2. Each version uses a different gate string — see [docs/unlock.md](docs/unlock.md) for the version that matches your Bionic.
+
 ---
 
 ## Works with
 
-This is about **Bionic only**. Transmute is Bionic's own feature for cloning a chat session into a new working directory, and the button that opens it is gated behind internal settings. The findings here come from Bionic 1.2.0 build 2.
+This is about **Bionic only**. Transmute is Bionic's own feature for cloning a chat session into a new working directory, and the button that opens it is gated behind internal settings. The findings here come from Bionic 1.2.0 build 2 and Bionic 1.2.4 build 8.
 
 | App | Status |
 |---|---|
+| **Bionic 1.2.4 build 8** | ✅ Tested — **latest** — Transmute unlocked and working (verified 2026-12-04) |
 | **Bionic 1.2.0 build 2** | ✅ Tested — Transmute unlocked and working |
-| **Newer Bionic versions** | Untested — the gate may have moved; verify before patching |
+| **Newer than 1.2.4 build 8** | Untested — the gate may have moved again; verify before patching |
 | **LM Studio** | ❌ Transmute never completed there — do not expect this unlock to apply |
 
 Bionic is the only app this applies to. LM Studio has its own Transmute work that was never completed, and nothing in this repo makes it work there.
@@ -144,6 +148,8 @@ That matters because a prompt profile can combine instructions with the tools an
 
 A targeted renderer patch. It removes only the Transmute gate — it does not enable every internal developer setting. The script checks that the gate appears exactly once, backs up the file before touching it, and changes nothing if the count is wrong.
 
+> **Check your Bionic version first.** The patch below is for **Bionic 1.2.0 build 2**. On **Bionic 1.2.4 build 8** the gate moved to `St.lJ` — the 1.2.0 gate string returns count 0 there. For 1.2.4 build 8, use the procedure in [docs/unlock.md](docs/unlock.md).
+
 <img width="939" height="353" alt="Bionic 1.2.0 build 2 — the version this was verified on" src="https://github.com/user-attachments/assets/c7ad0b33-a87f-49e0-b1fe-4a774bc84942" />
 
 **1. Completely exit Bionic.**
@@ -242,7 +248,7 @@ Replace `<folder>` with a real folder on your machine. The agent should call rea
 
 ## Verified results
 
-Live result on the reference machine — Bionic 1.2.0 build 2, Windows 11, 2026-11-08.
+Live result on the reference machines — Bionic 1.2.0 build 2, Windows 11, 2026-11-08, and Bionic 1.2.4 build 8, Windows 11, 2026-12-04 (Transmute button back after the re-applied patch).
 
 | Check | Result |
 |---|---|
@@ -250,6 +256,7 @@ Live result on the reference machine — Bionic 1.2.0 build 2, Windows 11, 2026-
 | Dialog opens | ✅ Yes — Advanced → Base system prompt is reachable |
 | Original Base System Prompt kept | ✅ Yes — execution policy appended after it |
 | Agent follows the execution policy | ✅ Yes — real tool calls, real results, exact statuses |
+| Transmute button back on Bionic 1.2.4 build 8 | ✅ Yes — gate re-found (`St.lJ`), patch re-applied with count 1, verified 2026-12-04 |
 | LM Studio Transmute | ❌ Never completed — this unlock does not apply there |
 
 More detail: [docs/verified-results.md](docs/verified-results.md).
@@ -264,13 +271,13 @@ More detail: [docs/verified-results.md](docs/verified-results.md).
 | [🔍 Findings](docs/findings.md) | The Transmute implementation: module 0x89c5, the two-stage remap, what gets rewritten, the five weaknesses |
 | [📜 Rules](docs/rules.md) | The strict execution policy explained, plus the copy-paste file |
 | [🖼️ Example](docs/example.md) | What you see after the unlock — the button, the dialog, the Base System Prompt |
-| [✅ Verified results](docs/verified-results.md) | What was actually tested on Bionic 1.2.0 build 2, and what was not |
+| [✅ Verified results](docs/verified-results.md) | What was actually tested on Bionic 1.2.0 build 2 and 1.2.4 build 8, and what was not |
 | [🛠️ Troubleshooting](docs/troubleshooting.md) | Every common failure and its exact fix |
 | [🕘 Fix history](docs/fix-history.md) | How this repo got here — what was found, what changed, why it looks the way it does |
 | [🚀 Posting](docs/posting.md) | Repo layout and pre-push checklist |
 
 ---
 
-*Built 2026-11-08 from a Bionic 1.2.0 build 2 workstation, after finding the Transmute button missing everywhere it should have been. Find it, unlock it, set your rules.*
+*Built 2026-11-08 from a Bionic 1.2.0 build 2 workstation, after finding the Transmute button missing everywhere it should have been. Updated 2026-12-04: the unlock is now also verified on Bionic 1.2.4 build 8. Find it, unlock it, set your rules.*
 
 *Arin is still experimenting with the Developer / Administrative options — be careful, and post your new findings in the comments.*
