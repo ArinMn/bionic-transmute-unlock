@@ -2,7 +2,7 @@
 
 How to unlock the Transmute button in Bionic 1.2.0 build 2 and 1.2.4 build 8, step by step, and how to undo it.
 
-> This page is about **Bionic only**. LM Studio Transmute was never completed, and this unlock does not apply there.
+> This page is about **Bionic only**. LM Studio doesn't have Transmute — this is a Bionic-only feature — and this unlock does not apply there.
 
 > **Version note:** the procedure below is for Bionic 1.2.0 build 2. It does **not** work on Bionic 1.2.4 build 8 — the gate moved. For 1.2.4 build 8, see [Bionic 1.2.4 build 8 — the gate moved](#bionic-124-build-8--the-gate-moved).
 

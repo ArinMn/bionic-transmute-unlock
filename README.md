@@ -25,9 +25,9 @@ This is about **Bionic only**. Transmute is Bionic's own feature for cloning a c
 |---|---|
 | **Bionic 1.2.4 build 8** | ✅ Tested — **latest** — Transmute unlocked and working (verified 2026-12-04) |
 | **Bionic 1.2.0 build 2** | ✅ Tested — Transmute unlocked and working |
-| **LM Studio** | ❌ Transmute never completed there — do not expect this unlock to apply |
+| **LM Studio** | ❌ LM Studio doesn't have Transmute — this is a Bionic-only feature |
 
-Bionic is the only app this applies to. LM Studio has its own Transmute work that was never completed, and nothing in this repo makes it work there.
+Bionic is the only app this applies to. LM Studio doesn't have Transmute — this is a Bionic-only feature — and nothing in this repo makes it work there.
 
 ## What it does
 
