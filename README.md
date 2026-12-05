@@ -13,6 +13,10 @@
 
 ---
 
+> **Note — Bionic 1.2.5 (build 3): Command Auto Review**
+>
+> Bionic 1.2.5 (build 3) adds a built-in **Command Auto Review** section under the agent settings, with a **Custom instructions for Auto Review** field. This is a different slot from the Transmute Base system prompt: Auto Review instructions apply when Bionic automatically reviews shell commands, while the Base system prompt (set via Transmute) applies to the agent generally. Putting the strict execution policy in Auto Review is a good use of the new built-in feature, but it does not replace the Transmute setup — the two settings serve different purposes.
+
 ## Works with
 
 This is about **Bionic only**. Transmute is Bionic's own feature for cloning a chat session into a new working directory, and the button that opens it is gated behind internal settings. The findings here come from Bionic 1.2.0 build 2 and Bionic 1.2.4 build 8.
