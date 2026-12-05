@@ -37,6 +37,18 @@ What was actually tested, on what, and what was not. Only the rows marked ✅ we
 | Backup created | ✅ Yes — `main_window.js.backup-transmute` in the same folder |
 | Transmute button appears after the patch | ✅ Yes — back in Bionic 1.2.4 build 8, confirmed live |
 
+## Bionic 1.2.5 build 3
+
+- **App:** Bionic 1.2.5 build 3 (stable)
+- **OS:** Windows 11
+- **Date:** 2026-12-04
+
+> **Note — Bionic 1.2.5 (build 3): Command Auto Review**
+>
+> Bionic 1.2.5 (build 3) adds a built-in **Command Auto Review** section under the agent settings, with a **Custom instructions for Auto Review** field. This is a different slot from the Transmute Base system prompt: Auto Review instructions apply when Bionic automatically reviews shell commands, while the Base system prompt (set via Transmute) applies to the agent generally. Putting the strict execution policy in Auto Review is a good use of the new built-in feature, but it does not replace the Transmute setup — the two settings serve different purposes.
+
+Transmute status on 1.2.5 build 3 is still being investigated — the update wiped the unlock again and the gate moved.
+
 ## What "verified" means here
 
 "✅ Yes" means Arin did it on the reference machine and saw the result. "Untested" means nobody has tried it on that version yet. "Open" means the question is still unanswered. Nothing in this repo is claimed for a version or an app that was not actually run.
