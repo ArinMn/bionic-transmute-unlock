@@ -8,6 +8,10 @@ Every common failure and its exact fix.
 
 The gate string is not in `main_window.js`. Bionic's build changed it. **Do not force it.** Nothing was changed — the script stopped before touching the file. Post the Bionic version and the error in the discussions so the gate can be re-found for that build.
 
+### The 1.2.0 gate string returns count 0 on Bionic 1.2.4 build 8
+
+That is expected — Bionic renamed the gate in 1.2.4. The old hook `useBionicInternalDevModeEnabled` is gone (count 0); the new gate is `St.lJ` in component `ba` (count 1). Do not force the old string. Use the 1.2.4 gate in [unlock.md](unlock.md), verify the count is exactly 1, and re-apply. If a future Bionic version returns count 0 for the 1.2.4 gate as well, the gate has moved again — post the version in the discussions so it can be re-found.
+
 ### `Expected exactly one Transmute gate; found 2` (or more)
 
 The gate string appears more than once. The script stopped on purpose — replacing all of them would change more than Transmute. Do not patch by hand. Post the Bionic version in the discussions.
@@ -36,6 +40,10 @@ Then report what happened in the discussions, with the Bionic version.
 ### The patch is gone after a Bionic update
 
 Expected. An update replaces Bionic's install folder, and the gate comes back. Re-run the patch after the update — and check the count first, because the gate string may have changed in the new build.
+
+### The Transmute button is gone after a Bionic update
+
+Expected. An update replaces Bionic's install folder, which wipes the unlock — the button and the dialog both disappear. First check the Bionic version, then re-verify the gate for that version before patching again. The 1.2.0 gate string does not work on 1.2.4 build 8 (it returns count 0) because the gate was renamed to `St.lJ`. See the 1.2.4 section in [unlock.md](unlock.md) for the gate that applies to that build. Do not force the old gate string.
 
 ## The dialog
 
