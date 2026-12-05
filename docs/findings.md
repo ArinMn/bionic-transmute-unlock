@@ -79,6 +79,34 @@ That means a failure during deep replacement could occur in at least three disti
 
 Which stage, if any, is responsible for a given failure has not yet been identified.
 
+## Bionic 1.2.4 build 8 — the gate moved
+
+Bionic 1.2.4 build 8 renamed the internal dev-mode hook. The Transmute feature and both gate settings are still present, but the old gate string is gone:
+
+| Marker in `main_window.js` | Count in 1.2.4 build 8 |
+|---|---|
+| `Transmute` | 5 |
+| `showInternalUI` | 5 |
+| `InternalDevMode` | 0 |
+| `devTranscriptView` | 27 |
+
+The old hook `useBionicInternalDevModeEnabled` returns count 0 on 1.2.4 — the 1.2.0 procedure does not work there. The new gate is in component `ba`:
+
+```javascript
+return!1===(0,St.lJ)()?null:(0,e.jsx)(ya,{sessionId:t})
+```
+
+When `St.lJ()` is false, `ba` returns `null` and the button never renders. When it is true, `ba` renders `ya`, the Transmute button. Same conditional-null structure as 1.2.0 — only the function and component names changed.
+
+The gate is now built from renamed hooks:
+
+- `Ke()` reads `bionic.showInternalUI`.
+- `$e()` is `a.$I() && Ke()`.
+- `Xe()` is `$e() && Je()`, where `Je()` reads `bionic.devTranscriptView.devModeEnabled`.
+- The combined `devModeEnabled` is `a.$I() && showInternalUI===true && devModeEnabled===true`.
+
+`showInternalUI` is defined as a boolean with default `true`, and the default value is `true`. The new element in 1.2.4 is the `a.$I()` condition, which is part of the gate alongside the two settings. The unlock for 1.2.4 replaces the `ba` gate with a direct render — see [unlock.md](unlock.md). The remap helper (Webpack module 0x89c5) and the two-stage rewrite described above are unchanged.
+
 ## Why the button is hidden
 
 Transmute's button is gated by two internal settings, and both must be true:
