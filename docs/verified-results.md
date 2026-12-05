@@ -18,7 +18,7 @@ What was actually tested, on what, and what was not. Only the rows marked ✅ we
 | Agent follows the execution policy | ✅ Yes — real tool calls, real results, exact statuses |
 | Patch count check works | ✅ Yes — the script throws and changes nothing unless the gate appears exactly once |
 | Backup created | ✅ Yes — `main_window.js.backup-transmute` in the same folder |
-| LM Studio Transmute | ❌ Never completed — this unlock does not apply there |
+| LM Studio Transmute | ❌ LM Studio doesn't have Transmute — this is a Bionic-only feature |
 | Bionic 1.2.4 build 8 | ✅ Verified 2026-12-04 — the gate moved to `St.lJ`, the patch was re-applied with count 1, and the Transmute button is back |
 | Whether the two internal settings can be enabled on an installed build | Open — the unlock removes the gate instead of answering it |
 
