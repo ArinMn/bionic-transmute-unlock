@@ -25,9 +25,17 @@ The repo was rebuilt to the pre-flight template standard:
 - Eight docs pages, Discussions with a starter post in every category, a Wiki Home, a Projects board for follow-ups, issue templates, Dependabot, branch protection on main, CodeQL and AI Scan, a social preview, and the Apache 2.0 license.
 - Nothing in the original post was removed — it was rewritten and reorganized. Every fact, number, and screenshot was preserved.
 
+## 2026-12-04 — the unlock verified on Bionic 1.2.4 build 8
+
+Bionic updated from 1.2.0 build 2 to 1.2.4 build 8 (stable), and the update replaced `main_window.js` — the Transmute button and dialog were both gone. The old gate string `useBionicInternalDevModeEnabled` returned count 0 on 1.2.4, so the 1.2.0 procedure did not work there.
+
+The gate was re-found for 1.2.4: component `ba` returns `null` when `St.lJ()` is false and renders `ya` (the Transmute button) when it is true. The new gate string appears exactly once (count 1). The patch was re-applied with the same safeguards — count check, backup to `main_window.js.backup-transmute`, UTF-8 with no BOM — and verified live the same day: the Transmute button is back in Bionic 1.2.4 build 8.
+
+The 1.2.0 procedure is kept intact in this repo for that version. The 1.2.4 gate is documented alongside it in [unlock.md](unlock.md), [findings.md](findings.md), and [verified-results.md](verified-results.md).
+
 ## Open items
 
-- Verify the unlock on newer Bionic versions — the gate string may have moved.
+- Verify the unlock on Bionic versions newer than 1.2.4 build 8 — the gate string may have moved again. (1.2.4 build 8 is now verified; 1.2.0 build 2 remains verified.)
 - Answer whether the two internal settings can be enabled on an installed build, or whether they are restricted to an internal developer build.
 - Identify which of the three stages is responsible when a Transmute clone fails.
 
