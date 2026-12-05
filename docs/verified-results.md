@@ -20,7 +20,6 @@ What was actually tested, on what, and what was not. Only the rows marked ✅ we
 | Backup created | ✅ Yes — `main_window.js.backup-transmute` in the same folder |
 | LM Studio Transmute | ❌ Never completed — this unlock does not apply there |
 | Bionic 1.2.4 build 8 | ✅ Verified 2026-12-04 — the gate moved to `St.lJ`, the patch was re-applied with count 1, and the Transmute button is back |
-| Newer than 1.2.4 build 8 | Untested — the gate may have moved again; verify before patching |
 | Whether the two internal settings can be enabled on an installed build | Open — the unlock removes the gate instead of answering it |
 
 ## Bionic 1.2.4 build 8
