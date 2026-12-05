@@ -260,7 +260,7 @@ Live result on the reference machines — Bionic 1.2.0 build 2, Windows 11, 2026
 | Original Base System Prompt kept | ✅ Yes — execution policy appended after it |
 | Agent follows the execution policy | ✅ Yes — real tool calls, real results, exact statuses |
 | Transmute button back on Bionic 1.2.4 build 8 | ✅ Yes — gate re-found (`St.lJ`), patch re-applied with count 1, verified 2026-12-04 |
-| LM Studio Transmute | ❌ Never completed — this unlock does not apply there |
+| LM Studio Transmute | ❌ LM Studio doesn't have Transmute — this is a Bionic-only feature |
 
 More detail: [docs/verified-results.md](docs/verified-results.md).
 
