@@ -1,8 +1,10 @@
 # Unlock Transmute
 
-How to unlock the Transmute button in Bionic 1.2.0 build 2, step by step, and how to undo it.
+How to unlock the Transmute button in Bionic 1.2.0 build 2 and 1.2.4 build 8, step by step, and how to undo it.
 
 > This page is about **Bionic only**. LM Studio Transmute was never completed, and this unlock does not apply there.
+
+> **Version note:** the procedure below is for Bionic 1.2.0 build 2. It does **not** work on Bionic 1.2.4 build 8 — the gate moved. For 1.2.4 build 8, see [Bionic 1.2.4 build 8 — the gate moved](#bionic-124-build-8--the-gate-moved).
 
 ## What you are changing
 
@@ -97,7 +99,39 @@ More failures: [troubleshooting.md](troubleshooting.md).
 
 ## Will a Bionic update remove it?
 
-Yes, almost certainly. The patch edits a built file inside Bionic's install folder. When Bionic updates, it replaces that folder, and the gate comes back. Re-run the patch after an update — and check the count first, because the gate string may have changed in the new build. That is the open item tracked in the Projects board: verify the unlock on newer Bionic versions.
+Yes, almost certainly. The patch edits a built file inside Bionic's install folder. When Bionic updates, it replaces that folder, and the gate comes back. Re-run the patch after an update — and check the count first, because the gate string may have changed in the new build. That is the open item tracked in the Projects board: verify the unlock on newer Bionic versions. **Bionic 1.2.4 build 8 is now verified** — see the section below. Versions newer than 1.2.4 build 8 still need verification.
+
+## Bionic 1.2.4 build 8 — the gate moved
+
+> **The 1.2.0 procedure above does NOT work on Bionic 1.2.4 build 8.** The update replaced `main_window.js` and wiped the 1.2.0 unlock — the Transmute button and dialog were both gone. The old gate string `useBionicInternalDevModeEnabled` returns count 0 on 1.2.4. Do not force it. Use the 1.2.4 gate below instead.
+
+### What changed
+
+Bionic 1.2.4 build 8 renamed the internal dev-mode hook. The Transmute feature and both gate settings are still present — marker counts in 1.2.4 build 8 `main_window.js`: Transmute 5, `showInternalUI` 5, `InternalDevMode` 0, `devTranscriptView` 27. The gate functions are now `Ke()` (reads `showInternalUI`), `$e()` (`a.$I() && Ke()`), and `Xe()` (`$e() && Je()`, where `Je()` reads `devModeEnabled`). The combined `devModeEnabled` is `a.$I() && showInternalUI===true && devModeEnabled===true`. `showInternalUI` is defined as a boolean with default `true`.
+
+### The new gate
+
+The gate is in component `ba`:
+
+```javascript
+return!1===(0,St.lJ)()?null:(0,e.jsx)(ya,{sessionId:t})
+```
+
+When `St.lJ()` is false, `ba` returns `null` and the button never renders. When it is true, `ba` renders `ya`, the Transmute button. Same conditional-null structure as 1.2.0 — only the function and component names changed (`St.lJ` / `ya` instead of `useBionicInternalDevModeEnabled` / `le`).
+
+### The patch for 1.2.4 build 8
+
+Completely exit Bionic first — close the window and make sure no Bionic process is still running. Then run this command. It verifies the gate appears exactly once, backs up the file, and replaces the gate with a direct render. It refuses to change anything unless the count is exactly 1:
+
+```powershell
+python -c "import os, shutil; p=os.path.expandvars('%LOCALAPPDATA%/Programs/Bionic/resources/app/.webpack-bionic/renderer/main_window.js'); t=open(p, encoding='utf-8', errors='ignore').read(); old='return!1===(0,St.lJ)()?null:(0,e.jsx)(ya,{sessionId:t})'; new='return(0,e.jsx)(ya,{sessionId:t})'; c=t.count(old); print('count:', c); assert c==1, 'gate count is not 1, aborting'; shutil.copy(p, p+'.backup-transmute'); open(p, 'w', encoding='utf-8', newline='').write(t.replace(old, new)); print('Transmute unlocked for Bionic 1.2.4 build 8. Backup saved.')"
+```
+
+Expected output: `count: 1` followed by `Transmute unlocked for Bionic 1.2.4 build 8. Backup saved.` The backup is `main_window.js.backup-transmute` in the same folder. The file is written back as UTF-8 with no BOM, which is what the renderer expects.
+
+Restart Bionic and open a session. The Transmute button should now appear at the bottom of your chat box session. **Verified 2026-12-04: the Transmute button is back in Bionic 1.2.4 build 8 after this patch.**
+
+Restore works the same way as 1.2.0: copy `main_window.js.backup-transmute` back over `main_window.js` and restart Bionic.
 
 ---
 
